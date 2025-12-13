@@ -21,6 +21,13 @@ class ChannelService:
 
         return ChannelResponse.model_validate(channel)
 
+    def get_channel_by_username(self, channel_name: str) -> ChannelResponse:
+        channel = self.repository.get_channel_by_username(channel_name)
+        if not channel:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Channel with ID {channel_id} not found")
+
+        return ChannelResponse.model_validate(channel)
+
     def create_channel(self, channel_create: ChannelCreate) -> ChannelResponse:
         channel = self.repository.create_channel(channel_create)
         return ChannelResponse.model_validate(channel)

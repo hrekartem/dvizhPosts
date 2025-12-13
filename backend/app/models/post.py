@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, Boolean, DateTime
 from sqlalchemy.orm import relationship
-import datetime
+from datetime import datetime
 from ..database import Base
 
 class Post(Base):
